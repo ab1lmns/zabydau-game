@@ -3,7 +3,8 @@ import { Garland, Snowfall } from './arena-effects';
 
 export const gameTitle = 'Новогодняя битва';
 const [titleFirst, titleSecond] = gameTitle.split(' ');
-const introSeenKey = 'novogodnyaya-bitva:intro-seen';
+const introVersion = 'goats-clashing';
+const introSeenKey = 'novogodnyaya-bitva:intro-seen:' + introVersion;
 const roomCodePattern = /^[A-Z2-9]{5}$/;
 
 function shouldPlayIntro() {
@@ -45,7 +46,7 @@ function Intro({ finish }: { finish: () => void }) {
     if (event.key === 'Escape') finish();
   }}>
     <div className="intro-frame">
-      <video ref={video} src="/art/intro.mp4" poster="/art/intro-poster.jpg" autoPlay muted={muted} playsInline
+      <video ref={video} src={'/art/intro.mp4?v=' + introVersion} poster={'/art/intro-poster.jpg?v=' + introVersion} autoPlay muted={muted} playsInline
         preload="auto" onEnded={finish} onError={finish} onPlaying={() => setNeedsPlay(false)}
         onTimeUpdate={({ currentTarget }) => {
           if (Number.isFinite(currentTarget.duration) && currentTarget.duration > 0) {
