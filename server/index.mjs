@@ -54,4 +54,4 @@ async function serve(req, res) {
 const port = Number(process.env.PORT ?? 4173);
 const server = createServer((req, res) => api.handle(req, res, () => serve(req, res)));
 server.once('close', api.close);
-server.listen(port, '0.0.0.0', () => console.log('Забудаю Забудаю → http://localhost:' + port + '/'));
+server.listen(port, '0.0.0.0', () => console.log('Новогодняя битва → http://localhost:' + port + '/'));

@@ -391,7 +391,7 @@ svg { flex: none; }
 .home-content h1 {
   display: grid;
   margin-left: -.044em;
-  font: 700 clamp(64px, 8.8vw, 155px) / .84 Georgia, serif;
+  font: 700 clamp(55px, 7.15vw, 129px) / .84 Georgia, serif;
   letter-spacing: -.075em;
   color: #ffebbb;
   text-shadow: 0 5px 35px #100c0ca8;
@@ -454,7 +454,7 @@ svg { flex: none; }
   .home-art { inset: 0 -11px auto; height: clamp(189px, 41vw, 240px); padding: 0; }
   .home-goat { width: 55%; margin-inline: -4%; }
   .home-content { gap: 13px; margin-inline: auto; }
-  .home-content h1 { font-size: clamp(51px, 13vw, 72px); line-height: .88; }
+  .home-content h1 { font-size: clamp(41px, 11.4vw, 65px); line-height: .88; }
   .home-content p { font-size: 16px; }
   .home-host, .home-join { width: 100%; margin-top: 2px; }
   .home-host { min-height: 48px; }

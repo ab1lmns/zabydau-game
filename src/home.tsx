@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Garland, Snowfall } from './arena-effects';
 
-export const gameTitle = 'Забудаю Забудаю';
-const introSeenKey = 'zabydau:intro-seen';
+export const gameTitle = 'Новогодняя битва';
+const [titleFirst, titleSecond] = gameTitle.split(' ');
+const introSeenKey = 'novogodnyaya-bitva:intro-seen';
 const roomCodePattern = /^[A-Z2-9]{5}$/;
 
 function shouldPlayIntro() {
@@ -99,7 +100,7 @@ export function Home() {
         <div className="home-goat home-goat-red"><img src="/art/red.png" alt="" /></div>
       </div>
       <section className="home-content">
-        <h1><span>Забудаю</span> <span>Забудаю</span></h1>
+        <h1><span>{titleFirst}</span> <span>{titleSecond}</span></h1>
         <p>Новогодний поединок для двоих</p>
         <a className="primary home-host" href="/host">Кабинет ведущего <span aria-hidden="true">→</span></a>
         <form className="home-join" onSubmit={join}>
