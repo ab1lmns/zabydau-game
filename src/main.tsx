@@ -4,6 +4,7 @@ import QRCode from 'qrcode';
 import type { User } from '@supabase/supabase-js';
 import { colorNames, colors, createRoom, errorMessage, guestToken, listHostRooms, publicLink, resultReasons, useRoom, useServerTime, type ArenaSize, type Color, type Player, type Room, type SavedRoom, type Settings } from './room';
 import { useMotion } from './motion';
+import { gameTitle, Home } from './home';
 import { cloudClient, cloudEnabled } from './supabase';
 import { Confetti, Garland, Impact, RingBurst, SkidSnow, Snowfall } from './arena-effects';
 import './styles.css';
@@ -29,7 +30,7 @@ function Icon({ name, size = 20 }: { name: string; size?: number }) {
 
 function Topbar({ right }: { right?: ReactNode }) {
   return <header className="topbar">
-    <a className="brand" href="/host"><span className="brand-mark"><Icon name="snow" size={20}/></span>БИТВА РОГОВ</a>
+    <a className="brand" href="/"><span className="brand-mark"><Icon name="snow" size={20}/></span>{gameTitle}</a>
     <Garland/>
     {right}
   </header>;
@@ -139,7 +140,7 @@ const phaseNames = { lobby: 'Лобби', countdown: 'Отсчёт', playing: '�
 function HostLayout({ side, children, account }: { side: ReactNode; children: ReactNode; account?: ReactNode }) {
   return <><Topbar right={account ?? <span className="header-label"><Icon name="screen" size={17}/> Режим ведущего</span>}/>
     <main className="host">
-      <div className="host-title"><div><h1>Битва рогов</h1><p>Новогодний поединок для двоих</p></div></div>
+      <div className="host-title"><div><h1>{gameTitle}</h1><p>Новогодний поединок для двоих</p></div></div>
       <div className="host-grid"><section className="preview">{children}</section><aside className="host-side">{side}</aside></div>
     </main></>;
 }
@@ -387,9 +388,9 @@ function Projector({ code }: { code: string }) {
   const now = useServerTime(offset);
   return <main className={'projector ' + (room?.phase === 'lobby' ? 'projector-lobby' : '')}>
     <Arena room={room} now={now} projector/>
-    <div className="projector-top"><span className="brand"><span className="brand-mark"><Icon name="snow"/></span>БИТВА РОГОВ</span><span className="room-code">{code}</span></div>
+    <div className="projector-top"><span className="brand"><span className="brand-mark"><Icon name="snow"/></span>{gameTitle}</span><span className="room-code">{code}</span></div>
     {!room && <div className="projector-message">{problem || 'Подключаемся…'}</div>}
-    {room?.phase === 'lobby' && <><div className="projector-invite"><h1>Битва рогов</h1><Qr code={code}/><p>Отсканируй QR, чтобы играть</p></div><div className="projector-seats">{colors.map(color => <Seat key={color} color={color} player={room.players[color]}/>)}</div></>}
+    {room?.phase === 'lobby' && <><div className="projector-invite"><h1>{gameTitle}</h1><Qr code={code}/><p>Отсканируй QR, чтобы играть</p></div><div className="projector-seats">{colors.map(color => <Seat key={color} color={color} player={room.players[color]}/>)}</div></>}
     {room && !connected && <p className="projector-connection" role="status">Переподключение…</p>}
   </main>;
 }
@@ -417,7 +418,7 @@ function Join({ code }: { code: string }) {
       {you ? <Controller key={you} room={room} you={you} act={act} connected={connected} now={now} roundId={roundId} demo={demo}/> :
         <form className="panel guest-card" onSubmit={join}>
           <span className="panel-icon"><Icon name="people" size={24}/></span>
-          <h1>Битва рогов</h1>
+          <h1>{gameTitle}</h1>
           {!room ? <p role="status">{problem || 'Подключаемся…'}</p> : room.players.blue && room.players.red ? <p role="status">Оба места заняты</p> : <>
             <p>Введи имя, чтобы занять место на арене.</p>
             <label htmlFor="guest-name">Твоё имя</label>
@@ -491,7 +492,8 @@ function App() {
     const code = match[2].toUpperCase();
     return match[1].toLowerCase() === 'screen' ? <Projector code={code}/> : <Join code={code}/>;
   }
-  if (path === '' || path === '/host') return <Host/>;
+  if (path === '') return <Home/>;
+  if (path === '/host') return <Host/>;
   return <><Topbar/><main className="guest-main"><section className="panel guest-card"><h1>Страница не найдена</h1><a className="primary" href="/host">К экрану ведущего</a></section></main></>;
 }
 
